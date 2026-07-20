@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shattered Realms Sandbox Engine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col font-sans p-4 select-none">
+
+    <!-- Header Stats Dashboard -->
+    <header class="bg-zinc-900 border border-zinc-800 p-4 rounded-xl flex justify-between items-center mb-4 max-w-6xl w-full mx-auto shadow-xl">
+        <div>
+            <h1 class="text-xl font-bold text-amber-500 tracking-wider">codeSeverus QA Sandbox v0.1.5</h1>
+            <p class="text-xs text-zinc-500">Region: US-East (Georgia Server Node) · <a href="../../projects.html" class="text-amber-500/80 hover:text-amber-400 underline">← Back to Portfolio</a></p>
+        </div>
+        <div class="flex gap-6 text-sm">
+            <div>Aether Fuel: <span id="fuel-display" class="font-mono text-cyan-400 font-bold">1 / 1</span> 🔥</div>
+            <div>Velocity Counters: <span id="velocity-display" class="font-mono text-purple-400 font-bold">0</span> ⚡</div>
+            <div>Enemy HP: <span id="enemy-hp" class="font-mono text-rose-500 font-bold">30</span> 🩸</div>
+        </div>
+    </header>
+
+    <!-- Main Game Workspace -->
+    <main class="grid grid-cols-1 lg:grid-cols-4 gap-4 max-w-6xl w-full mx-auto flex-1">
+        
+        <!-- The Active Battlefield Grid (3 Columns) -->
+        <div class="lg:col-span-3 flex flex-col gap-4">
+            
+            <!-- Enemy Line (Simplified for Math Verification) -->
+            <div class="bg-zinc-900/50 border border-zinc-800/80 rounded-xl p-4 text-center">
+                <div class="text-xs text-zinc-500 mb-2 font-semibold tracking-widest uppercase">Enemy Threat Zone</div>
+                <div class="bg-zinc-950 border border-rose-950 text-rose-400 p-4 rounded-lg inline-block font-mono font-bold shadow-inner">
+                    🛡️ Umbral Dread Knight [4 ATK / 5 DEF]
+                </div>
+            </div>
+
+            <!-- Player's Grid Matrix -->
+            <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-4 flex flex-col gap-4 shadow-xl">
+                <div>
+                    <span class="text-xs font-semibold tracking-widest uppercase text-zinc-400">Frontline Shield Grid</span>
+                    <div id="frontline-zone" class="grid grid-cols-3 gap-3 mt-2">
+                        <!-- Playtested Target Card Container -->
+                        <div id="vanguard-recruit" class="bg-zinc-950 border-2 border-dashed border-zinc-700 hover:border-amber-500/50 p-4 rounded-xl text-center transition-all cursor-pointer group">
+                            <div class="text-xs font-bold text-amber-500 group-hover:scale-105 transition-transform">Vanguard Recruit</div>
+                            <div class="text-2xl font-mono my-2 font-bold" id="recruit-stats">1 / 2</div>
+                            <div class="text-[10px] text-zinc-500 uppercase tracking-wider font-semibold" id="recruit-mods">Standard Unit</div>
+                        </div>
+                        <div class="bg-zinc-950/30 border border-dashed border-zinc-800/40 rounded-xl flex items-center justify-center text-xs text-zinc-700">Empty Grid Slot</div>
+                        <div class="bg-zinc-950/30 border border-dashed border-zinc-800/40 rounded-xl flex items-center justify-center text-xs text-zinc-700">Empty Grid Slot</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Player Hand Dock -->
+            <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-4 shadow-xl">
+                <div class="text-xs font-semibold tracking-widest uppercase text-zinc-400 mb-2">Available Action Hand</div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <button onclick="playArmament()" id="btn-armament" class="bg-zinc-950 border border-cyan-800 hover:border-cyan-400 p-3 rounded-lg text-left transition-all group shadow-md">
+                        <div class="flex justify-between text-xs font-bold text-cyan-400">
+                            <span>⚙️ Sonic Rail-Striker</span>
+                            <span class="font-mono">[Cost: 1]</span>
+                        </div>
+                        <p class="text-[11px] text-zinc-400 mt-1">Upgrade Unit: +4 ATK / +1 DEF. Grants 1 Velocity Counter.</p>
+                    </button>
+                    <button onclick="executeAttack()" id="btn-attack" class="bg-zinc-950 border border-purple-900 hover:border-purple-500 p-3 rounded-lg text-left transition-all group shadow-md opacity-50 cursor-not-allowed" disabled>
+                        <div class="flex justify-between text-xs font-bold text-purple-400">
+                            <span>⚡ Velocity Overdrive Strike</span>
+                            <span class="font-mono">[Cost: 0]</span>
+                        </div>
+                        <p class="text-[11px] text-zinc-400 mt-1">Requires 1 Velocity Counter. Strikes Enemy Face directly.</p>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Real-Time Database Telemetry Sidebar -->
+        <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-4 flex flex-col shadow-xl">
+            <h2 class="text-xs font-bold uppercase tracking-widest text-zinc-400 border-b border-zinc-800 pb-2 mb-2">Engine Feedback Ledger</h2>
+            <div id="telemetry-log" class="flex-1 font-mono text-[11px] text-zinc-400 overflow-y-auto space-y-1.5 max-h-[320px] lg:max-h-none">
+                <div class="text-cyan-500">>> Sandbox Server Initialized Successfully.</div>
+                <div class="text-zinc-500">>> Awaiting player tactical interaction input...</div>
+            </div>
+            <button onclick="resetSandbox()" class="mt-4 w-full bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-mono text-xs py-2 rounded-lg transition-colors border border-zinc-700">
+                🔄 System Reset
+   
